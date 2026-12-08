@@ -36,12 +36,11 @@ FetchContent_Declare(
     pythonqt
     GIT_REPOSITORY https://github.com/dlr-gtlab/pythonqt.git
     GIT_TAG ${PythonQT_VERSION}
+    # Use this wrapper to build PythonQt from the fetched sources.
+    SOURCE_SUBDIR _unused_pythonqt_cmake
 )
 
-if(NOT pythonqt_POPULATED)
-    message(STATUS "Downloading pythonqt library")
-    FetchContent_MakeAvailable(pythonqt)
-endif()
+FetchContent_MakeAvailable(pythonqt)
 
 set(PYTHON_QT_SRC_DIR ${pythonqt_SOURCE_DIR})
 
