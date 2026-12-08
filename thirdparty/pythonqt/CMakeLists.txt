@@ -18,6 +18,12 @@ require_qt(COMPONENTS Core Widgets Network OpenGL Sql Svg UiTools Xml)
 
 set(PythonQt_QT_VERSION ${QT_VERSION_MAJOR})
 
+
+if("${QT_VERSION_MAJOR}.${QT_VERSION_MINOR}" VERSION_GREATER "6.8")
+   set(QT_NO_PRIVATE_MODULE_WARNING ON)
+   require_qt(COMPONENTS CorePrivate)
+endif()
+
 set(CMAKE_AUTOMOC ON)
 
 # Requirements
@@ -34,7 +40,7 @@ FetchContent_Declare(
 
 if(NOT pythonqt_POPULATED)
     message(STATUS "Downloading pythonqt library")
-    FetchContent_Populate(pythonqt)
+    FetchContent_MakeAvailable(pythonqt)
 endif()
 
 set(PYTHON_QT_SRC_DIR ${pythonqt_SOURCE_DIR})
