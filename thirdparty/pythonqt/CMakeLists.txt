@@ -18,6 +18,12 @@ require_qt(COMPONENTS Core Widgets Network OpenGL Sql Svg UiTools Xml)
 
 set(PythonQt_QT_VERSION ${QT_VERSION_MAJOR})
 
+
+if("${QT_VERSION_MAJOR}.${QT_VERSION_MINOR}" VERSION_GREATER "6.8")
+   set(QT_NO_PRIVATE_MODULE_WARNING ON)
+   require_qt(COMPONENTS CorePrivate)
+endif()
+
 set(CMAKE_AUTOMOC ON)
 
 # Requirements
@@ -30,12 +36,11 @@ FetchContent_Declare(
     pythonqt
     GIT_REPOSITORY https://github.com/dlr-gtlab/pythonqt.git
     GIT_TAG ${PythonQT_VERSION}
+    # Use this wrapper to build PythonQt from the fetched sources.
+    SOURCE_SUBDIR _unused_pythonqt_cmake
 )
 
-if(NOT pythonqt_POPULATED)
-    message(STATUS "Downloading pythonqt library")
-    FetchContent_Populate(pythonqt)
-endif()
+FetchContent_MakeAvailable(pythonqt)
 
 set(PYTHON_QT_SRC_DIR ${pythonqt_SOURCE_DIR})
 
